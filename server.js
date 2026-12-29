@@ -31,6 +31,7 @@ function addCatch(player, fish, points) {
 }
 app.use(express.json({limit:'1mb'}));
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/overlay', (req,res) => res.sendFile(path.join(__dirname, 'public', 'overlay.html')));
 app.get('/api/state', (req,res) => res.json(publicState()));
 app.get('/api/roblox/:username', async (req,res) => {
   const username = clean(req.params.username, 32);
